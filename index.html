@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="谈治宏，武汉大学硕士研究生。研究多模态大语言模型与 Web GUI Agent，涉及图像与视频理解、质量评价和 AIGC 检测。">
+  <meta name="description" content="谈治宏，武汉大学硕士研究生。研究多模态大语言模型与 网页操作智能体，涉及图像与视频理解、质量评价和 AIGC 检测。">
   <title data-en="Zhihong Tan · 谈治宏">谈治宏 · Zhihong Tan</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="language.js"></script>
@@ -27,13 +27,13 @@
   <section id="about" class="profile">
     <h1><span data-en="Zhihong Tan">谈治宏</span> <span class="dot">·</span> <small data-en="谈治宏">Zhihong Tan</small></h1>
     <div class="introduction">
-      <p data-en="I am a master’s student at Wuhan University, advised by Prof. Zhenzhong Chen. My research spans multimodal large language models and web GUI agents. My work on vision-language models covers image and video understanding, quality assessment, and detection of AI-generated content. I am currently interested in agents for automated algorithm tuning.">我在武汉大学遥感信息与工程学院读硕士，师从陈震中教授。我的研究方向包括多模态大语言模型与 Web GUI Agent。在视觉语言模型方面，我做过图像与视频理解、质量评价和 AIGC 检测。最近我对自动算法调优 Agent 感兴趣。</p>
+      <p data-en="I am a master’s student at Wuhan University, advised by Prof. Zhenzhong Chen. My research spans multimodal large language models and web GUI agents. My work on vision-language models covers image and video understanding, quality assessment, and detection of AI-generated content. I am currently interested in agents for automated algorithm tuning.">我在武汉大学遥感信息与工程学院读硕士，师从陈震中教授。我的研究方向包括多模态大语言模型与 网页操作智能体。在视觉语言模型方面，我做过图像与视频理解、质量评价和 AIGC 检测。最近我对自动算法调优智能体 感兴趣。</p>
       <p data-en="During my research internship at Microsoft Research Asia, I built a data engine for vision-based web agents and developed the core workflow for DeepV, a slide generation agent.">在微软亚洲研究院实习期间，我为纯视觉网页智能体搭建了训练数据引擎，也开发了 DeepV 幻灯片生成智能体的核心工作流。</p>
       <p><strong data-en="I expect to graduate in June 2027 and am looking for a full-time role in AI agent research or engineering.">我预计于 2027 年 6 月毕业，正在寻找 AI Agent 方向的全职研究或研发岗位。</strong>
         <span data-en="Please feel free to ">欢迎</span><a href="mailto:tanzhihong@whu.edu.cn" data-en="reach out">给我发邮件</a><span data-en=" to discuss research ideas, potential collaborations, or career opportunities.">，聊聊研究想法、合作或工作机会。</span></p>
       <div class="links">
         <a href="mailto:tanzhihong@whu.edu.cn" data-en="Email">邮箱</a>
-        <a href="assets/Zhihong-Tan-CV.pdf" target="_blank" rel="noopener" data-en="CV (Chinese PDF)">简历（PDF）</a>
+        <a href="assets/Zhihong-Tan-CV.pdf?v=20261205" target="_blank" rel="noopener" data-en="CV (Chinese PDF)">简历（PDF）</a>
         <a href="https://github.com/TZHSW">GitHub</a>
         <a href="https://huggingface.co/TZHSW">Hugging Face</a>
       </div>
@@ -46,8 +46,9 @@
     <article class="project-card">
       <a class="figure" href="https://tzhsw.github.io/codec-harness/"><img src="assets/codec-harness-thumbnail.webp?v=framework" width="960" height="540" alt="Codec Harness 选参框架：Agent 结合经验与工具选择参数，x265 编码后反馈实测码率和 VMAF。"></a>
       <div>
-        <h3 data-en="CodecHarness · Video encoder autotuning">CodecHarness · 视频编码参数自动调优</h3>
-        <p data-en="For a given video, which encoder settings can meet a target quality at the lowest bitrate? The answer depends on motion and texture, and testing every parameter combination takes time. CodecHarness uses an agent to encode the clip with different settings and choose the next trial based on the measured bitrate and quality. It saves the results so that a similar video can start from a configuration worth testing.">给定一段视频，怎样在达到目标画质的前提下尽量降低码率？合适的编码参数取决于画面中的运动和纹理，靠遍历逐组试验很费时。CodecHarness 让 Agent 用不同参数实际编码，根据每次测得的码率和画质决定下一组参数。试验结果也会保存下来，为内容相似的视频提供调参起点。</p>
+        <h3 data-en="CodecHarness · Self-evolving video encoder autotuning">CodecHarness · 自进化的视频编码参数自动调优智能体</h3>
+        <p data-en="I built a self-evolving agent for video encoder autotuning, combining codec knowledge with measured encoding feedback. The agent proposes settings or calls search tools, tests them with x265 and VMAF, and adjusts its search direction and stopping decisions. In single-video experiments, extending the search reduced the lowest feasible bitrate by 17.23% under a fixed quality threshold. Under a fixed bitrate cap, VMAF improved by 1.039 points over the default configuration.">负责搭建自进化的视频编码参数自动调优智能体系统，结合编解码知识与真实编码反馈开展自动参数搜索。智能体自主提出配置或调用参数搜索工具，通过 x265 编码与 VMAF 评测验证效果，据此调整搜索方向与停止时机。单视频实验中，在固定画质下限的条件下，增加搜索轮次使最低合规码率降低 17.23%。在固定码率上限的条件下，相较默认配置，VMAF 提升 1.039 分。</p>
+        <p data-en="I designed cross-video self-evolution that retains video features, encoder settings and measured outcomes as reusable experience. The agent summarizes tuning rules and writes parameter recommendation and feature extraction tools for later searches to reuse and validate. With the same search budget and bitrate cap, experience reuse improved the best feasible VMAF by 1.485 and 2.603 points on two test videos.">设计跨视频自进化机制，将视频特征、参数配置与实测结果积累为可复用经验，为相似视频提供搜索起点。智能体从历史试验中总结调参规则、编写参数推荐与特征提取工具，使后续搜索能够复用并验证已有经验。在相同搜索预算和码率上限下，两段测试视频的最佳可行 VMAF 分别提升 1.485 和 2.603 分。</p>
         <div class="links"><a href="https://tzhsw.github.io/codec-harness/" data-en="CodecHarness project page">查看 CodecHarness 项目页</a></div>
       </div>
     </article>
@@ -88,6 +89,11 @@
   </section>
   <section id="under-review">
     <h2 data-en="Research under review">其他在投研究</h2>
+    <div class="research-entry">
+      <p class="venue" data-en="Under review · First author">在投 · 第一作者</p>
+      <h3 lang="en">Web2Traj: Know the Site Before Writing the Task</h3>
+      <p data-en="I led the development of a task synthesis method based on reusable website capability maps. The method consolidates capabilities observed across pages and exploration rounds into structured knowledge, enabling user-oriented task composition and coverage-driven generation with less repeated exploration. I contributed to model training and ablation studies evaluating the data for screenshot-based web agents.">主导提出基于可复用网站功能图的任务合成方法，将跨页面、跨轮次探索得到的网站能力组织为结构化知识，支持面向用户需求的任务组合与覆盖驱动生成，减少重复探索。参与模型训练与消融实验，验证所构建数据对纯视觉网页操作智能体的训练价值。</p>
+    </div>
     <p><b>AVQLMM.</b> <span data-en="Audiovisual quality assessment for video calls using audio, video and text. I also contributed to ITU-T P.UXV standardization work.">结合音频、视频与文本评估视频通话质量，并参与 ITU-T P.UXV 标准研发。</span></p>
     <p><a href="https://arxiv.org/abs/2502.15393">LongCaptioning.</a> <span data-en="I built LongCaption-Bench to evaluate detailed descriptions of long videos.">我负责构建 LongCaption-Bench，评测模型为长视频生成详细描述的能力。</span></p>
   </section>
@@ -96,8 +102,8 @@
     <div class="entry"><time>2026.01 – 2026.09</time><div>
       <h3 data-en="Microsoft Research Asia">微软亚洲研究院</h3>
       <p class="authors" data-en="Research intern · Mentor: Qi Dai">研究实习生 · 导师 Qi Dai</p>
-      <p><b data-en="Web GUI agents.">Web GUI Agent 数据引擎。</b> <span data-en="I led website exploration, task synthesis, distributed collection and quality checks, delivering about 43,000 verified interaction trajectories. I evaluated agents on Online-Mind2Web, WebArena and WebTailBench.">我负责网站探索、任务合成、分布式采集和质检，交付约 4.3 万条经验证的交互轨迹，并在 Online-Mind2Web、WebArena 和 WebTailBench 上评测模型。</span></p>
-      <p><b>DeepV.</b> <span data-en="I built the core workflow for generating slides from a topic or source documents. Users can revise the outline, edit a selected region, apply changes across slides and export the chosen versions to PPTX.">我开发了从主题或资料生成幻灯片的核心工作流，支持修改大纲、圈选区域精修、跨页编辑，以及按选定版本导出 PPTX。</span></p>
+      <p><b data-en="Web agent data, training and evaluation.">网页操作智能体数据集构建与模型训练评测。</b> <span data-en="I led website exploration, task synthesis, distributed collection and trajectory evaluation, building a corpus of 40,988 training trajectories selected from 72,367 tasks on 6,825 websites. I contributed to screenshot-based web agent training and evaluation on DeepShop, Online-Mind2Web, WebVoyager and WebTailBench.">我主导网站探索、任务合成、分布式采集和轨迹评估，从覆盖 6,825 个网站、72,367 个任务的任务池中采集并筛选出 40,988 条训练轨迹，参与纯视觉网页操作智能体模型训练及四项真实网站基准评测。</span></p>
+      <p><b>DeepV.</b> <span data-en="I built an end-to-end slide generation agent with a human-in-the-loop workflow. Users can collaborate with the agent online to generate, edit, preview and export slides in one interface. I also handled iteration, reliability improvements and maintenance during internal trials.">我搭建了端到端幻灯片生成智能体系统，通过 Human-in-the-loop 工作流，支持用户在同一在线界面中协作生成、编辑、预览和导出幻灯片，并负责内部试用期间的版本迭代、稳定性优化与运行维护。</span></p>
     </div></div>
   </section>
   <section id="background">
