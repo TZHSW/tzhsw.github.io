@@ -63,6 +63,7 @@ article {
   padding: 19px 0;
 }
 article + article { border-top: 1px solid #e9eef1; }
+.research-entry { display: block; }
 .figure { display: flex; align-items: center; justify-content: center; min-height: 105px; }
 .figure img { display: block; width: 100%; max-height: 155px; object-fit: contain; }
 .venue { color: var(--link); font-weight: 700; font-size: .91rem; }
